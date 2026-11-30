@@ -18,14 +18,19 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Kurigram. If not, see <https://www.gnu.org/licenses/>.
 
-from ..object import Object
+from __future__ import annotations as _annotations
+
+from pyrogram import enums, types
 
 
-class UnpaidMessagesAllowedByLink(Object):
-    """A service message about the sender of the message used a link of the other user, which allows sending unpaid messages to the user.
+def test_message_origin_import_takes_its_documented_type() -> None:
+    # Not the default, so a `type` taken and then dropped fails here.
+    origin = types.MessageOriginImport(type=enums.MessageOriginType.USER)
 
-    Currently holds no information.
-    """
+    assert origin.type is enums.MessageOriginType.USER
 
-    def __init__(self):
-        super().__init__()
+
+def test_message_origin_import_defaults_type_to_import() -> None:
+    origin = types.MessageOriginImport(sender_user_name="Alice")
+
+    assert origin.type is enums.MessageOriginType.IMPORT
